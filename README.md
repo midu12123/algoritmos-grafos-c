@@ -5,14 +5,14 @@ A personal algorithms and data structures project in C, following on from the **
 Every data structure was written from scratch, with no external libraries:
 
 - **Indexed binary min-heap** with *decrease-key* in O(log n): [`heap.c`](src/heap.c)
-- **Graph in compressed adjacency lists (CSR):** all edges in a single array, lighter and faster to traverse than linked lists. See [`grafo.c`](src/grafo.c).
+- **Graph in compressed adjacency lists (CSR):** all edges in a single array, lighter and faster to traverse than linked lists. See [`graph.c`](src/graph.c).
 - **Dijkstra** in two versions, with a heap and naive, for comparison: [`dijkstra.c`](src/dijkstra.c)
-- **BFS and A\*** on mazes, plus a random maze generator: [`labirinto.c`](src/labirinto.c)
+- **BFS and A\*** on mazes, plus a random maze generator: [`maze.c`](src/maze.c)
 
 ## 1. Shortest path between cities
 
 ```
-$ ./rotas exemplos/portugal.txt Braga Faro
+$ ./routes examples/portugal.txt Braga Faro
 Distância: 690
 Caminho (7 paragens): Braga -> Porto -> Aveiro -> Coimbra -> Leiria -> Lisboa -> Faro
   Braga        -> Porto              55  (acumulado 55)
@@ -23,7 +23,7 @@ Caminho (7 paragens): Braga -> Porto -> Aveiro -> Coimbra -> Leiria -> Lisboa ->
   Lisboa       -> Faro              280  (acumulado 690)
 ```
 
-The distances in [`exemplos/portugal.txt`](exemplos/portugal.txt) are approximate and only an example. The file format is described in the file itself. *(The programs' output is in Portuguese.)*
+The distances in [`examples/portugal.txt`](examples/portugal.txt) are approximate and only an example. The file format is described in the file itself. *(The programs' output is in Portuguese.)*
 
 ## 2. Heap vs. naive version
 
@@ -41,7 +41,7 @@ The two Dijkstra versions only differ in how they find the next vertex: searchin
 BFS explores in layers of distance, while A* prioritises the cells that look closest to the goal (`g + h`, with `h` = Manhattan distance). Both find the optimal path, but A* explores far less when the space is open:
 
 ```
-$ ./labirinto exemplos/sala.txt
+$ ./maze examples/room.txt
 ############################################################
 #                                                          #
 #  S****************************************************   #
@@ -67,19 +67,19 @@ $ ./labirinto exemplos/sala.txt
   O A* explorou 93% menos células
 ```
 
-In a "perfect" maze full of dead ends the heuristic helps little, because the real path winds a lot compared with the straight line. For example, in [`exemplos/labirinto.txt`](exemplos/labirinto.txt) A* explores 558 cells and BFS 683 (18% fewer). In a generated 801×801 maze the difference is practically zero. This comparison shows clearly when a heuristic pays off.
+In a "perfect" maze full of dead ends the heuristic helps little, because the real path winds a lot compared with the straight line. For example, in [`examples/maze.txt`](examples/maze.txt) A* explores 558 cells and BFS 683 (18% fewer). In a generated 801×801 maze the difference is practically zero. This comparison shows clearly when a heuristic pays off.
 
 To generate random mazes (depth-first search with an explicit stack, plus a few shortcuts):
 
 ```
-./labirinto --gerar 30 12 7 > my_maze.txt
+./maze --gerar 30 12 7 > my_maze.txt
 ```
 
 ## Build and test
 
 ```
-make            # builds ./rotas and ./labirinto
-make teste      # automatic tests and examples
+make            # builds ./routes and ./maze
+make test       # automatic tests and examples
 ```
 
-`./rotas --teste` runs both Dijkstra versions on 200 random graphs and checks that they give the same distances and that every reconstructed path has exactly the reported cost. The code also runs clean under **Valgrind**, with no memory leaks.
+`./routes --teste` runs both Dijkstra versions on 200 random graphs and checks that they give the same distances and that every reconstructed path has exactly the reported cost. The code also runs clean under **Valgrind**, with no memory leaks.

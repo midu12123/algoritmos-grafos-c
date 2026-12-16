@@ -1,20 +1,20 @@
 CC      = gcc
 CFLAGS  = -Wall -Wextra -O2 -std=c11 -D_POSIX_C_SOURCE=200809L
 
-all: rotas labirinto
+all: routes maze
 
-rotas: src/rotas.c src/dijkstra.c src/grafo.c src/heap.c
+routes: src/routes.c src/dijkstra.c src/graph.c src/heap.c
 	$(CC) $(CFLAGS) -o $@ $^
 
-labirinto: src/labirinto.c src/heap.c
+maze: src/maze.c src/heap.c
 	$(CC) $(CFLAGS) -o $@ $^
 
-teste: rotas labirinto
-	./rotas --teste
-	./rotas exemplos/portugal.txt Braga Faro
-	./labirinto exemplos/labirinto.txt
+test: routes maze
+	./routes --teste
+	./routes examples/portugal.txt Braga Faro
+	./maze examples/maze.txt
 
 clean:
-	rm -f rotas labirinto
+	rm -f routes maze
 
-.PHONY: all teste clean
+.PHONY: all test clean

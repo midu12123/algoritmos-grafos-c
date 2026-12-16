@@ -1,0 +1,46 @@
+# Ligações entre cidades portuguesas
+# As distâncias (km) são aproximadas e servem apenas de exemplo.
+#
+# Formato:
+#   V A
+#   V nomes de vértices, um por linha
+#   A arestas: origem destino peso
+
+14 22
+Braga
+Porto
+VianaDoCastelo
+Viseu
+Aveiro
+Coimbra
+Guarda
+Leiria
+CasteloBranco
+Santarem
+Lisboa
+Evora
+Beja
+Faro
+
+VianaDoCastelo Braga 55
+VianaDoCastelo Porto 75
+Braga Porto 55
+Braga Viseu 165
+Porto Viseu 130
+Porto Aveiro 75
+Aveiro Viseu 95
+Aveiro Coimbra 60
+Viseu Coimbra 90
+Viseu Guarda 85
+Guarda CasteloBranco 100
+Coimbra Leiria 75
+Coimbra CasteloBranco 150
+Leiria Santarem 85
+Leiria Lisboa 145
+CasteloBranco Santarem 175
+Santarem Lisboa 80
+Santarem Evora 115
+Lisboa Evora 135
+Lisboa Faro 280
+Evora Beja 80
+Beja Faro 150
